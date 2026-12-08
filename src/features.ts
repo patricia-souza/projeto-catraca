@@ -4,6 +4,8 @@ import { publicEventsRouter } from './events/public.js';
 import { registerSalesHooks } from './sales/hooks.js';
 import { salesRouter } from './sales/routes.js';
 import { partnerRouter } from './partner/routes.js';
+import { checkinRouter } from './checkin/routes.js';
+import { registerCheckinSections } from './checkin/sections.js';
 
 /**
  * Ponto único onde cada feature pluga suas rotas.
@@ -24,4 +26,8 @@ export function registerFeatures(app: Express, phase: 'early' | 'web'): void {
   // F03: página pública com compra, "Meus ingressos" e regra de lotação (R03)
   registerSalesHooks();
   app.use(salesRouter);
+
+  // F05: check-in e painel na página de gestão (R10, R12)
+  registerCheckinSections();
+  app.use(checkinRouter);
 }

@@ -3,6 +3,7 @@ import { organizerRouter } from './events/routes.js';
 import { publicEventsRouter } from './events/public.js';
 import { registerSalesHooks } from './sales/hooks.js';
 import { salesRouter } from './sales/routes.js';
+import { partnerRouter } from './partner/routes.js';
 
 /**
  * Ponto único onde cada feature pluga suas rotas.
@@ -11,6 +12,8 @@ import { salesRouter } from './sales/routes.js';
  */
 export function registerFeatures(app: Express, phase: 'early' | 'web'): void {
   if (phase === 'early') {
+    // F04: API de parceiros (JSON, chave X-Api-Key; parser próprio)
+    app.use('/api/partner', partnerRouter);
     return;
   }
 

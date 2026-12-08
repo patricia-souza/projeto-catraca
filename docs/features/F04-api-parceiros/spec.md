@@ -22,3 +22,11 @@ Toda rota exige `X-Api-Key` = `config.partnerApiKey` (padrão `pk_test_catraca_2
 
 ## Testes (`test/f04-partner.test.ts`)
 Contrato de cada rota (campos e tipos exatos), 401 nas 3 rotas (sem e com chave errada), ordem dos erros, rascunho fora da listagem, `availableSeats` caindo com pendente e voltando com recusa, rajada HTTP de 30 compras simultâneas em lotação 5 → 5×202 e 25×409 em pelo menos 3 rodadas, compra pela API aparece na contagem de vagas da vitrine.
+
+## Notas de implementação
+- **Chave**: comparação em tempo constante via `timingSafeEqual` sobre SHA-256 da chave recebida e da configurada (evita vazar o tamanho). Cabeçalho vazio conta como ausente → 401. Vale para qualquer caminho sob `/api/partner`, inclusive rotas desconhecidas (sem chave → 401; com chave → 404 `not_found`).
+- **Parser**: `express.json` só na rota de compra, aplicado depois da chave, e aceitando o corpo como JSON qualquer que seja o `Content-Type` (corpo form-urlencoded ou texto não é JSON válido → 422). Qualquer erro 4xx do parser (JSON malformado, corpo > 16 kB, charset) → 422 `invalid_request`, para manter o conjunto de status do contrato.
+- **Corpo**: precisa ser um objeto JSON com `buyerEmail` e `cardNumber` string; `null`, array, número/booleano no campo ou campo ausente → 422. Formato de e-mail e cartão (16 dígitos, sem espaços) são validados por `purchaseTicket`, que também garante a ordem corpo → evento → vaga.
+- **Erro inesperado** dentro do router → 500 `{"error":"internal_error"}` (JSON), sem cair na página HTML de erro.
+- **`availableSeats`** = `getSeatStatsMany(...).available` (R05); a listagem usa `listPublicEvents` (só `published`, ordenado por data).
+- **`checkedIn`** = `checked_in_at IS NOT NULL` (coluna já existente; F05 é quem a preenche).

@@ -12,5 +12,5 @@ echo "==> typecheck";  npm run -s typecheck
 echo "==> build";      npm run -s build
 echo "==> db de teste"; "${COMPOSE[@]}" up -d --wait
 echo "==> testes"
-DATABASE_URL="postgres://catraca:catraca@localhost:${CATRACA_TEST_DB_PORT}/catraca_test" npx vitest run
+DATABASE_URL="postgres://catraca:catraca@localhost:${CATRACA_TEST_DB_PORT}/catraca_test" npx vitest run --reporter=verbose
 echo "==> gates OK"

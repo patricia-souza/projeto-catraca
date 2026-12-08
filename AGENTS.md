@@ -37,4 +37,3 @@ Credenciais da seed e chave de parceiro: ver README.
 | Migrações | `migrations/` |
 | Testes (gates) | `test/` |
 | Harness | `scripts/up.sh`, `scripts/down.sh`, `scripts/gates.sh`, `docker-compose*.yml` |
-| Fluxo do avaliador automatizado (contra o produto no ar) | `scripts/evaluator-flow.sh` |

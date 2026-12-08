@@ -1,6 +1,8 @@
 import type { Express } from 'express';
 import { organizerRouter } from './events/routes.js';
 import { publicEventsRouter } from './events/public.js';
+import { registerSalesHooks } from './sales/hooks.js';
+import { salesRouter } from './sales/routes.js';
 
 /**
  * Ponto único onde cada feature pluga suas rotas.
@@ -15,4 +17,8 @@ export function registerFeatures(app: Express, phase: 'early' | 'web'): void {
   // F02: vitrine, página pública e área do organizador
   app.use(publicEventsRouter);
   app.use(organizerRouter);
+
+  // F03: página pública com compra, "Meus ingressos" e regra de lotação (R03)
+  registerSalesHooks();
+  app.use(salesRouter);
 }

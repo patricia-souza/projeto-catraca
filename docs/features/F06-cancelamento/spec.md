@@ -21,3 +21,11 @@ Compra × cancelamento: ambos travam o evento; uma compra que chega depois do ca
 
 ## Testes (`test/f06-cancel.test.ts`)
 Cancelar publicado (confirmado → refunded, pendente lento → cancelled e continua cancelled depois da resposta do gateway), rascunho não cancela, cancelado sai da vitrine/`listPublicEvents`, `purchaseTicket` → `event_not_available`, edição/publicação bloqueadas, B/participante/visitante barrados.
+
+## Notas de implementação
+- **Um único UPDATE de ingressos** (`CASE status WHEN 'confirmed' THEN 'refunded' ELSE 'cancelled' END … WHERE status IN ('pending','confirmed')`) em vez dos dois UPDATEs da seção Regras. Motivo: com dois comandos, o worker do gateway podia confirmar um pendente entre o estorno e o cancelamento; o `WHERE status='pending'` reavaliado pulava a linha e o ingresso ficava `confirmed` num evento cancelado (pego pelo teste de corrida). Num só comando o Postgres reavalia a linha na versão nova e a estorna. Resultado observável igual ao da spec.
+- **Já cancelado**: `POST /org/events/:id/cancel` responde 200 com a página de gestão e o aviso "Evento já estava cancelado."; nada é alterado (nem `cancelled_at`).
+- **Rascunho**: 409 com a página de gestão e o erro "Só evento publicado pode ser cancelado.".
+- Evento alheio/inexistente → `eventNotFound` (404, sem dados). O `cancelRouter` aplica `requireRole('organizer')` em `/org` também (redundante com o da F02, mas não depende da ordem de montagem).
+- Botão sem confirmação em JavaScript (páginas sem JS); o aviso de irreversível fica no texto da seção.
+- `cancelEvent` devolve `{ event, changed, refunded, cancelled }` ou `null` (não encontrado); erro de regra é `CancelRuleError`.

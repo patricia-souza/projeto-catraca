@@ -6,6 +6,8 @@ import { salesRouter } from './sales/routes.js';
 import { partnerRouter } from './partner/routes.js';
 import { checkinRouter } from './checkin/routes.js';
 import { registerCheckinSections } from './checkin/sections.js';
+import { cancelRouter } from './cancel/routes.js';
+import { registerCancelSection } from './cancel/sections.js';
 
 /**
  * Ponto único onde cada feature pluga suas rotas.
@@ -30,4 +32,8 @@ export function registerFeatures(app: Express, phase: 'early' | 'web'): void {
   // F05: check-in e painel na página de gestão (R10, R12)
   registerCheckinSections();
   app.use(checkinRouter);
+
+  // F06: cancelamento de evento (seção "cancel" na gestão + POST /org/events/:id/cancel)
+  registerCancelSection();
+  app.use(cancelRouter);
 }

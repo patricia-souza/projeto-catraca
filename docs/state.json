@@ -14,15 +14,15 @@
       "id": "F02",
       "name": "Gestão de eventos",
       "wave": "W2",
-      "status": "in_progress",
+      "status": "done",
       "dir": "docs/features/F02-eventos",
-      "latestReport": null
+      "latestReport": "docs/features/F02-eventos/reports/eval-002.md"
     },
     {
       "id": "F03",
       "name": "Vendas, vagas e pagamento",
       "wave": "W3",
-      "status": "pending",
+      "status": "in_progress",
       "dir": "docs/features/F03-vendas",
       "latestReport": null
     },

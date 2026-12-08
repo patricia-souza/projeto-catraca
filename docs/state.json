@@ -2,11 +2,53 @@
   "project": "catraca",
   "updatedAt": "2026-12-08",
   "features": [
-    { "id": "F01", "name": "Fundação, harness e contas", "wave": "W1", "status": "in_progress", "dir": "docs/features/F01-fundacao", "latestReport": null },
-    { "id": "F02", "name": "Gestão de eventos", "wave": "W2", "status": "pending", "dir": "docs/features/F02-eventos", "latestReport": null },
-    { "id": "F03", "name": "Vendas, vagas e pagamento", "wave": "W3", "status": "pending", "dir": "docs/features/F03-vendas", "latestReport": null },
-    { "id": "F04", "name": "API de parceiros", "wave": "W4", "status": "pending", "dir": "docs/features/F04-api-parceiros", "latestReport": null },
-    { "id": "F05", "name": "Check-in e painel", "wave": "W4", "status": "pending", "dir": "docs/features/F05-checkin-painel", "latestReport": null },
-    { "id": "F06", "name": "Cancelamento de evento", "wave": "W4", "status": "pending", "dir": "docs/features/F06-cancelamento", "latestReport": null }
+    {
+      "id": "F01",
+      "name": "Fundação, harness e contas",
+      "wave": "W1",
+      "status": "done",
+      "dir": "docs/features/F01-fundacao",
+      "latestReport": "docs/features/F01-fundacao/reports/eval-002.md"
+    },
+    {
+      "id": "F02",
+      "name": "Gestão de eventos",
+      "wave": "W2",
+      "status": "in_progress",
+      "dir": "docs/features/F02-eventos",
+      "latestReport": null
+    },
+    {
+      "id": "F03",
+      "name": "Vendas, vagas e pagamento",
+      "wave": "W3",
+      "status": "pending",
+      "dir": "docs/features/F03-vendas",
+      "latestReport": null
+    },
+    {
+      "id": "F04",
+      "name": "API de parceiros",
+      "wave": "W4",
+      "status": "pending",
+      "dir": "docs/features/F04-api-parceiros",
+      "latestReport": null
+    },
+    {
+      "id": "F05",
+      "name": "Check-in e painel",
+      "wave": "W4",
+      "status": "pending",
+      "dir": "docs/features/F05-checkin-painel",
+      "latestReport": null
+    },
+    {
+      "id": "F06",
+      "name": "Cancelamento de evento",
+      "wave": "W4",
+      "status": "pending",
+      "dir": "docs/features/F06-cancelamento",
+      "latestReport": null
+    }
   ]
 }

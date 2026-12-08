@@ -33,3 +33,11 @@ Conta vitrine e API (mesma tabela). Uma única consulta agregada por evento.
 
 ## Testes (`test/f05-checkin-panel.test.ts`)
 Cada mensagem de R10 na ordem (inclui ingresso de outro evento, pendente, recusado, já usado, evento cancelado — status ajustado via SQL no teste, já que o cancelamento é da F06), painel com compras pelo serviço `purchaseTicket` (canais web e partner), receita com troca de preço, acesso de B/participante/visitante.
+
+## Notas de implementação
+- `checkIn(eventId, code)` (em vez de receber `eventStatus`): o status do evento é lido dentro da mesma transação, com `SELECT status FROM events … FOR SHARE` **antes** do `SELECT … FROM tickets … FOR UPDATE`. Mesma ordem de travas da compra e do cancelamento (evento → ingressos), evitando deadlock e garantindo que um cancelamento concorrente (F06) seja visto. O `FOR UPDATE` no ingresso garante uma única "Entrada liberada" para check-ins simultâneos do mesmo código (há teste).
+- Código vazio (após `trim`) → "Ingresso inválido para este evento". O `UPDATE` de check-in também atualiza `tickets.updated_at`.
+- Painel: uma consulta agregada (`count(*) FILTER …`) para confirmados, pendentes, check-ins, receita e estornados; "Vagas disponíveis" vem de `getSeatStats` (R05, já retorna 0 para cancelado), como pede a tabela da spec.
+- Marcação: `<dt>Rótulo</dt><dd data-metric="chave">valor</dd>` dentro de `<dl class="panel">` na seção `id="painel"`; o resultado do check-in só aparece após um POST (a página de gestão via GET não tem `data-checkin-result`).
+- A rota está num `checkinRouter` próprio que também aplica `requireRole('organizer')` no prefixo `/org` (redundante com o da F02, mas não depende da ordem de montagem). Após o check-in a página é renderizada com o evento relido (painel já reflete o check-in), status 200 para todas as mensagens.
+- Nos testes, "pendente" é mantido adiando `payment_responses.respond_at` por SQL; cancelado/estornado são ajustados por SQL (F06).

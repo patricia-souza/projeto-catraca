@@ -30,9 +30,9 @@
       "id": "F04",
       "name": "API de parceiros",
       "wave": "W4",
-      "status": "pending",
+      "status": "done",
       "dir": "docs/features/F04-api-parceiros",
-      "latestReport": null
+      "latestReport": "docs/features/F04-api-parceiros/reports/eval-001.md"
     },
     {
       "id": "F05",

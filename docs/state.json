@@ -22,9 +22,9 @@
       "id": "F03",
       "name": "Vendas, vagas e pagamento",
       "wave": "W3",
-      "status": "in_progress",
+      "status": "done",
       "dir": "docs/features/F03-vendas",
-      "latestReport": null
+      "latestReport": "docs/features/F03-vendas/reports/eval-001.md"
     },
     {
       "id": "F04",

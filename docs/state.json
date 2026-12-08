@@ -38,9 +38,9 @@
       "id": "F05",
       "name": "Check-in e painel",
       "wave": "W4",
-      "status": "pending",
+      "status": "done",
       "dir": "docs/features/F05-checkin-painel",
-      "latestReport": null
+      "latestReport": "docs/features/F05-checkin-painel/reports/eval-001.md"
     },
     {
       "id": "F06",

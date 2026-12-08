@@ -24,12 +24,14 @@
 | C11 | Sem cookie, `GET /org/events/<E1>` | 303 para `/login?next=…`; `POST /org/events/<E1>/publish` → 401 |
 | C12 | Login de A (`POST /login`) | 303 para `/org`; `GET /org` → 200 "Meus eventos" |
 | C13 | `npm run gates` | passa, incluindo `test/f02-events.test.ts` |
+| C14 | Como A, criar evento com `startsAt=2027-02-30T20:00` (data inexistente) | 422; nenhum evento criado |
+| C15 | Como A, criar evento com lotação `99999999999` e, separadamente, preço `99999999999` | 422 com mensagem (nunca 500); nenhum evento criado |
 
 ## Mapeamento critério → itens
 
 | Critério (PRD) | Itens |
 |---|---|
-| F02-AC1 | C01, C04 |
+| F02-AC1 | C01, C04, C14, C15 |
 | F02-AC2 | C03, C06 |
 | F02-AC3 | C02, C05 |
 | F02-AC4 | C01, C05, C07 |

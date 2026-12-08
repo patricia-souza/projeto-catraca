@@ -57,6 +57,10 @@ export class EventRuleError extends Error {
   }
 }
 
+/** Limites operacionais (cabem em integer do Postgres). */
+export const MAX_CAPACITY = 100_000;
+export const MAX_PRICE_CENTS = 100_000_000;
+
 /** R01: valida o formulário de evento. Datas no horário de Brasília. */
 export function validateEventForm(
   form: Record<string, unknown>,
@@ -76,8 +80,10 @@ export function validateEventForm(
   else if (startsAt.getTime() <= now.getTime()) errors.push('A data de início precisa estar no futuro.');
   const capacity = /^\d+$/.test(capacityRaw) ? Number(capacityRaw) : NaN;
   if (!Number.isSafeInteger(capacity) || capacity < 1) errors.push('A lotação precisa ser um número inteiro maior ou igual a 1.');
+  else if (capacity > MAX_CAPACITY) errors.push(`A lotação máxima é ${MAX_CAPACITY}.`);
   const priceCents = parseReaisToCents(priceRaw);
   if (priceCents === null || priceCents <= 0) errors.push('O preço precisa ser um valor em reais maior que zero.');
+  else if (priceCents > MAX_PRICE_CENTS) errors.push('O preço máximo é R$ 1.000.000,00.');
 
   if (errors.length) return { value: null, errors };
   return { value: { name, venue, startsAt: startsAt!, capacity, priceCents: priceCents! }, errors: [] };

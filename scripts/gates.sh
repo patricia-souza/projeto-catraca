@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 export CATRACA_TEST_DB_PORT="${CATRACA_TEST_DB_PORT:-55432}"
-COMPOSE=(docker compose -f docker-compose.gates.yml)
+COMPOSE=(docker compose -p "${CATRACA_PROJECT:-catraca}-gates" -f docker-compose.gates.yml)
 cleanup() { "${COMPOSE[@]}" down --volumes --remove-orphans >/dev/null 2>&1 || true; }
 trap cleanup EXIT
 

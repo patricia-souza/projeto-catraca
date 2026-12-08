@@ -24,5 +24,9 @@ describe('F01 — utilitários', () => {
     const d = parseDatetimeLocal('2026-12-05T21:00')!;
     expect(toIsoLocal(d)).toBe('2026-12-05T21:00:00-03:00');
     expect(parseDatetimeLocal('ontem')).toBeNull();
+    expect(parseDatetimeLocal('2027-02-30T20:00')).toBeNull();
+    expect(parseDatetimeLocal('2027-02-28T25:00')).toBeNull();
+    expect(parseDatetimeLocal('2028-02-29T20:00')).not.toBeNull();
+    expect(parseDatetimeLocal('2027-02-30T20:00:00-03:00')).toBeNull();
   });
 });

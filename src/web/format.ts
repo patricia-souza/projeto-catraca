@@ -40,12 +40,21 @@ export function toDatetimeLocalValue(d: Date): string {
 export function parseDatetimeLocal(input: string): Date | null {
   const s = input.trim();
   let iso: string;
-  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s)) iso = `${s}:00${TZ_OFFSET}`;
-  else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(s)) iso = `${s}${TZ_OFFSET}`;
+  let local = false;
+  if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(s)) { iso = `${s}:00${TZ_OFFSET}`; local = true; }
+  else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(s)) { iso = `${s}${TZ_OFFSET}`; local = true; }
   else if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{2}(\.\d+)?)?(Z|[+-]\d{2}:\d{2})$/.test(s)) iso = s;
   else return null;
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? null : d;
+  if (Number.isNaN(d.getTime())) return null;
+  // Rejeita datas inexistentes (ex.: 30/02), que o Date "rolaria" para o mês seguinte.
+  if (local && toIsoLocal(d).slice(0, 16) !== s.slice(0, 16)) return null;
+  if (!local) {
+    const [y, m, day] = s.slice(0, 10).split('-').map(Number);
+    const check = new Date(Date.UTC(y, m - 1, day));
+    if (check.getUTCMonth() !== m - 1 || check.getUTCDate() !== day) return null;
+  }
+  return d;
 }
 
 /** "05/12/2026 21:00" no horário de Brasília */

@@ -44,6 +44,12 @@ describe('F02 — gestão de eventos', () => {
       { price: '0,00' },
       { price: '-10' },
       { startsAt: 'amanhã' },
+      { startsAt: '2027-02-30T20:00' },
+      { startsAt: '2027-13-01T20:00' },
+      { capacity: '99999999999' },
+      { capacity: '100001' },
+      { price: '99999999999' },
+      { price: '1000000,01' },
     ];
     for (const c of cases) {
       const r = await orgA.post('/org/events', eventForm(c));

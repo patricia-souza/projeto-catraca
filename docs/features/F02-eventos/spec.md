@@ -21,7 +21,7 @@ O valor `cancelled` é definido aqui (status do evento), mas a **transição** p
 `/org*` é protegido por `requireRole('organizer')` (F01): visitante → login (GET) / 401 (POST); participante → 403.
 
 ## Validação (R01)
-Formulário: `name`, `venue`, `startsAt` (datetime-local, horário de Brasília −03:00), `capacity` (só dígitos, ≥ 1), `price` (reais: `100`, `100,00`, `150.5`, `1.234,56`; > 0). Início precisa ser > agora, ao criar e ao editar.
+Formulário: `name`, `venue`, `startsAt` (datetime-local, horário de Brasília −03:00), `capacity` (só dígitos, ≥ 1), `price` (reais: `100`, `100,00`, `150.5`, `1.234,56`; > 0). Início precisa ser > agora, ao criar e ao editar, e ser uma data existente (30/02 é rejeitado). Limites operacionais: lotação ≤ 100.000 e preço ≤ R$ 1.000.000,00 (evita estouro de `integer`, que virava 500).
 
 ## Pontos de extensão providos
 - `registerManageSection({id, order, render(ctx)})` — seções extras da página de gestão (check-in, painel, cancelamento) — `src/events/manage.ts`. `renderManagePage(req, res, event, {messages, notice, error, status})` permite à seção renderizar o resultado de uma ação.

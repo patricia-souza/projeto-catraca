@@ -9,6 +9,7 @@ Catraca: venda de ingressos para eventos pequenos. Node.js 24 + TypeScript + Exp
 | Subir tudo (migra + seed) | `npm run up` | `docker compose up -d --build --wait`; WEB e API em http://localhost:3000 (`CATRACA_PORT` muda a porta) |
 | Derrubar tudo | `npm run down` | `--purge` (`bash scripts/down.sh --purge`) apaga também o volume do banco |
 | Gates | `npm run gates` | `npm ci` + typecheck + build + testes (vitest) contra Postgres efêmero na porta 55432 |
+| Instâncias paralelas | `CATRACA_PROJECT=x CATRACA_PORT=3101 CATRACA_TEST_DB_PORT=55501 npm run up` (idem down/gates) | isola projeto compose e portas (útil para avaliar branches ao mesmo tempo) |
 | Seed manual | `npm run seed` | idempotente; já roda em toda subida |
 | Dev local | `npm run dev` | precisa de `DATABASE_URL` apontando para um Postgres |
 

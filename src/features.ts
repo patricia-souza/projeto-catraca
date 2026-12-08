@@ -3,6 +3,8 @@ import { organizerRouter } from './events/routes.js';
 import { publicEventsRouter } from './events/public.js';
 import { registerSalesHooks } from './sales/hooks.js';
 import { salesRouter } from './sales/routes.js';
+import { cancelRouter } from './cancel/routes.js';
+import { registerCancelSection } from './cancel/sections.js';
 
 /**
  * Ponto único onde cada feature pluga suas rotas.
@@ -21,4 +23,8 @@ export function registerFeatures(app: Express, phase: 'early' | 'web'): void {
   // F03: página pública com compra, "Meus ingressos" e regra de lotação (R03)
   registerSalesHooks();
   app.use(salesRouter);
+
+  // F06: cancelamento de evento (seção "cancel" na gestão + POST /org/events/:id/cancel)
+  registerCancelSection();
+  app.use(cancelRouter);
 }

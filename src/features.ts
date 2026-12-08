@@ -3,6 +3,9 @@ import { organizerRouter } from './events/routes.js';
 import { publicEventsRouter } from './events/public.js';
 import { registerSalesHooks } from './sales/hooks.js';
 import { salesRouter } from './sales/routes.js';
+import { partnerRouter } from './partner/routes.js';
+import { checkinRouter } from './checkin/routes.js';
+import { registerCheckinSections } from './checkin/sections.js';
 import { cancelRouter } from './cancel/routes.js';
 import { registerCancelSection } from './cancel/sections.js';
 
@@ -13,6 +16,8 @@ import { registerCancelSection } from './cancel/sections.js';
  */
 export function registerFeatures(app: Express, phase: 'early' | 'web'): void {
   if (phase === 'early') {
+    // F04: API de parceiros (JSON, chave X-Api-Key; parser próprio)
+    app.use('/api/partner', partnerRouter);
     return;
   }
 
@@ -23,6 +28,10 @@ export function registerFeatures(app: Express, phase: 'early' | 'web'): void {
   // F03: página pública com compra, "Meus ingressos" e regra de lotação (R03)
   registerSalesHooks();
   app.use(salesRouter);
+
+  // F05: check-in e painel na página de gestão (R10, R12)
+  registerCheckinSections();
+  app.use(checkinRouter);
 
   // F06: cancelamento de evento (seção "cancel" na gestão + POST /org/events/:id/cancel)
   registerCancelSection();

@@ -91,7 +91,7 @@ check "login participante seed" 303 "$(login PS participante@catraca.dev)"
 
 step "2. E1 em rascunho fora da vitrine e da API"
 E1=$(create_event A "Jazz no Porão $RANDOM" 2 "100,00")
-E1_NAME=$(get A "/org/events/$E1" "$TMP/e1.html"; grep -oE '<h1>[^<]*' "$TMP/e1.html" | sed 's/<h1>//')
+E1_NAME=$(get A "/org/events/$E1" "$TMP/e1.html" >/dev/null; grep -oE '<h1>[^<]*' "$TMP/e1.html" | sed 's/<h1>//')
 echo "  E1=$E1 ($E1_NAME)"
 get - / "$TMP/home.html" >/dev/null
 not_contains "vitrine sem E1" "$TMP/home.html" "$E1"
